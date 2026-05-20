@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registro de Usuario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<link href="css/style.css" rel="stylesheet"/></head>
+<body>
+<div class="card">
+<div class="card-header">
+<div class="tag">Formulario</div>
+<h1>Crear <span>cuenta</span></h1>
+<p>Completa los campos para registrarte. Los campos con <span style="color:var(--accent)">*</span> son obligatorios.</p>
+</div>
+
+<div class="section-title">Cuenta</div>
+<div class="field">
+<label for="username">Nombre de usuario <span class="req">*</span></label>
+<input autocomplete="off" id="username" placeholder="p.ej. ana23" type="text"/>
+<span class="error-msg" id="err-username"></span>
+</div>
+<div class="grid2">
+<div class="field">
+<label for="password">Contraseña <span class="req">*</span></label>
+<input autocomplete="new-password" id="password" placeholder="3–6 caracteres" type="password"/>
+<span class="error-msg" id="err-password"></span>
+</div>
+<div class="field">
+<label for="confirm">Confirmar contraseña <span class="req">*</span></label>
+<input autocomplete="new-password" id="confirm" placeholder="Repite la contraseña" type="password"/>
+<span class="error-msg" id="err-confirm"></span>
+</div>
+</div>
+
+<div class="section-title">Datos personales</div>
+<div class="field">
+<label for="direccion">Dirección <span class="req">*</span></label>
+<input id="direccion" placeholder="Calle, número, depto." type="text"/>
+<span class="error-msg" id="err-direccion"></span>
+</div>
+<div class="field">
+<label for="comuna">Comuna <span class="req">*</span></label>
+<select id="comuna">
+<option value="">— Selecciona una comuna —</option>
+<option>Arica</option><option>Iquique</option><option>Antofagasta</option>
+<option>Copiapó</option><option>La Serena</option><option>Coquimbo</option>
+<option>Valparaíso</option><option>Viña del Mar</option><option>Santiago</option>
+<option>Providencia</option><option>Las Condes</option><option>Maipú</option>
+<option>La Florida</option><option>Puente Alto</option><option>San Bernardo</option>
+<option>Rancagua</option><option>Talca</option><option>Chillán</option>
+<option>Concepción</option><option>Talcahuano</option><option>Temuco</option>
+<option>Valdivia</option><option>Osorno</option><option>Puerto Montt</option>
+<option>Castro</option><option>Coyhaique</option><option>Punta Arenas</option>
+</select>
+<span class="error-msg" id="err-comuna"></span>
+</div>
+<div class="field">
+<label for="telefono">Número de teléfono <span class="req">*</span></label>
+<input id="telefono" placeholder="+56 9 XXXX XXXX" type="tel"/>
+<span class="error-msg" id="err-telefono"></span>
+</div>
+<div class="field">
+<label for="web">Página web personal</label>
+<input id="web" placeholder="https://mi-sitio.cl" type="url"/>
+<span class="error-msg" id="err-web"></span>
+</div>
+
+<div class="section-title">Aficiones</div>
+<div class="field">
+<label for="hobby-input">Agregar afición <span class="req">*</span> <span style="font-weight:300;font-size:12px">(mínimo 2)</span></label>
+<div class="hobby-input-row">
+<input id="hobby-input" placeholder="Escribe una afición y presiona Agregar" type="text"/>
+<button class="btn-add" onclick="agregarAficion()" type="button">+ Agregar</button>
+</div>
+<div class="hobby-list" id="hobby-list"></div>
+<span class="error-msg" id="err-hobbies"></span>
+</div>
+<button class="btn-submit" onclick="validarFormulario()" type="button">Registrarme →</button>
+<div class="success-banner" id="success-banner">
+    ✓   ¡Registro exitoso! Bienvenido/a.
+  </div>
+</div>
+
+<script src="js/script.js"></script></body>
+</html>
